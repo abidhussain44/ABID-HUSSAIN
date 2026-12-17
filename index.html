@@ -6,47 +6,53 @@
 <title>Abid Hussain — Mechanical Engineering | UET Peshawar</title>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500&family=JetBrains+Mono&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#060a1a;--card:#0e1428;--line:#1b2442;--tx:#e8ecf8;--mu:#8b95b5;--ac:#19c3ff;--ac2:#7c6cff}
+:root{--bg:#06080f;--card:rgba(10,15,29,.78);--line:rgba(255,255,255,.09);--tx:#e8ecf8;--mu:#94a0be;--ac:#19c3ff;--ac2:#7c6cff}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--tx);font:16px/1.7 Inter,sans-serif;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;background-attachment:fixed}
-body:before{content:"";position:fixed;inset:0;background:radial-gradient(circle at 50% 0,transparent,var(--bg) 75%);pointer-events:none;z-index:-1}
-nav{position:sticky;top:0;z-index:9;display:flex;justify-content:space-between;align-items:center;padding:14px 6vw;background:#060a1aee;border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
+body{background:var(--bg);color:var(--tx);font:16px/1.7 Inter,sans-serif;overflow-x:hidden;position:relative}
+#gear-bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block}
+.bg-vignette{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 75% 70% at 50% 42%,rgba(6,8,15,.16) 0%,rgba(6,8,15,.52) 65%,rgba(3,5,10,.88) 100%),linear-gradient(180deg,rgba(4,6,12,.38) 0%,rgba(4,6,12,.14) 40%,rgba(4,6,12,.48) 100%)}
+nav{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:14px 6vw;background:rgba(5,8,16,.8);border-bottom:1px solid var(--line);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 nav b{font:700 22px "Space Grotesk"}nav b i{color:var(--ac);font-style:normal}
 nav div{display:flex;gap:22px;overflow-x:auto}
-nav a{color:var(--mu);text-decoration:none;font:13px "JetBrains Mono",monospace;white-space:nowrap}
+nav a{color:var(--mu);text-decoration:none;font:13px "JetBrains Mono",monospace;white-space:nowrap;transition:color .2s}
 nav a:hover{color:var(--ac)}
+section,footer{position:relative;z-index:2}
 section{max-width:1100px;margin:auto;padding:90px 6vw 20px}
-h2{font:700 38px "Space Grotesk";margin-bottom:34px}
+h2{font:700 38px "Space Grotesk";margin-bottom:34px;text-shadow:0 2px 18px rgba(0,0,0,.65)}
 h2 span{font:14px "JetBrains Mono";color:var(--ac);margin-right:12px}
 .hero{min-height:88vh;display:flex;flex-direction:column;justify-content:center}
-.tag{font:13px "JetBrains Mono";color:var(--ac);letter-spacing:.15em;text-transform:uppercase}
-h1{font:700 clamp(46px,9vw,92px)/1.05 "Space Grotesk";margin:14px 0}
-h1 em{font-style:normal;background:linear-gradient(90deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.sub{color:var(--mu);max-width:640px;font-size:18px}
+.tag{font:13px "JetBrains Mono";color:var(--ac);letter-spacing:.15em;text-transform:uppercase;text-shadow:0 2px 12px rgba(0,0,0,.7)}
+h1{font:700 clamp(46px,9vw,92px)/1.05 "Space Grotesk";margin:14px 0;text-shadow:0 6px 28px rgba(0,0,0,.65)}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 20px rgba(25,195,255,.18))}
+.sub{color:#c0cae3;max-width:640px;font-size:18px;text-shadow:0 2px 14px rgba(0,0,0,.75)}
 .btns{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
-.btn{padding:13px 24px;border-radius:999px;text-decoration:none;font-weight:500;color:var(--tx);border:1px solid var(--line);background:var(--card)}
-.btn.p{background:linear-gradient(90deg,var(--ac),var(--ac2));border:0;color:#04101f}
+.btn{padding:13px 24px;border-radius:999px;text-decoration:none;font-weight:500;color:var(--tx);border:1px solid rgba(255,255,255,.14);background:rgba(12,17,32,.8);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:border-color .2s,transform .2s,box-shadow .2s}
+.btn:hover{border-color:var(--ac);transform:translateY(-1px);box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.btn.p{background:linear-gradient(90deg,var(--ac),var(--ac2));border:0;color:#04101f;font-weight:600}
+.btn.p:hover{box-shadow:0 8px 26px rgba(25,195,255,.28)}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:44px}
-.stat,.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.stat,.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 10px 30px rgba(0,0,0,.35);transition:border-color .25s,box-shadow .25s}
+.stat:hover,.card:hover{border-color:rgba(25,195,255,.4);box-shadow:0 14px 36px rgba(0,0,0,.45)}
 .stat b{display:block;font:700 30px "Space Grotesk";color:var(--ac)}
 .stat small{font:11px "JetBrains Mono";color:var(--mu);text-transform:uppercase;letter-spacing:.08em}
 .about{display:grid;grid-template-columns:260px 1fr;gap:40px;align-items:start}
-.photo{aspect-ratio:1;border-radius:16px;border:1px dashed var(--ac);display:grid;place-items:center;color:var(--mu);font:13px "JetBrains Mono";text-align:center;overflow:hidden}
+.about>div:last-child{background:rgba(8,12,24,.66);border:1px solid var(--line);border-radius:16px;padding:26px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.photo{aspect-ratio:1;border-radius:16px;border:1px dashed var(--ac);display:grid;place-items:center;color:var(--mu);font:13px "JetBrains Mono";text-align:center;overflow:hidden;background:rgba(8,12,24,.7);box-shadow:0 10px 30px rgba(0,0,0,.45)}
 .photo img,.shot img{width:100%;height:100%;object-fit:cover}
-.about p{color:var(--mu);margin-bottom:16px}.about p:first-child{color:var(--tx);font:500 22px/1.5 "Space Grotesk"}
-.tl{border-left:2px solid var(--line);padding-left:28px;margin-left:8px}
-.tl div{position:relative;margin-bottom:34px}
-.tl div:before{content:"";position:absolute;left:-37px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--ac)}
+.about p{color:#b6c0db;margin-bottom:16px}.about p:last-child{margin-bottom:0}.about p:first-child{color:var(--tx);font:500 22px/1.5 "Space Grotesk"}
+.tl{border-left:2px solid rgba(25,195,255,.32);padding-left:28px;margin-left:8px}
+.tl div{position:relative;margin-bottom:28px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 22px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 10px 28px rgba(0,0,0,.35)}
+.tl div:before{content:"";position:absolute;left:-37px;top:24px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--ac);box-shadow:0 0 12px rgba(25,195,255,.55)}
 .tl small{font:12px "JetBrains Mono";color:var(--ac)}.tl h3{font:700 20px "Space Grotesk";margin:2px 0}.tl p{color:var(--mu)}
-.fyp{border-color:var(--ac);background:linear-gradient(135deg,#0e1a36,var(--card))}
+.fyp{border-color:rgba(25,195,255,.55);background:linear-gradient(135deg,rgba(14,26,54,.84),rgba(10,15,29,.84))}
 .fyp h3,.proj h3{font:700 22px "Space Grotesk";margin:6px 0 10px}
 table{width:100%;border-collapse:collapse;margin-top:18px;font-size:14px}
 td{padding:10px 8px;border-top:1px solid var(--line);vertical-align:top}td:first-child{color:var(--ac);font:13px "JetBrains Mono";width:34%}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
-.shot{aspect-ratio:16/10;border-radius:10px;border:1px dashed var(--line);display:grid;place-items:center;color:var(--mu);font:12px "JetBrains Mono";margin-bottom:14px;overflow:hidden;text-align:center}
+.shot{aspect-ratio:16/10;border-radius:10px;border:1px dashed var(--line);display:grid;place-items:center;color:var(--mu);font:12px "JetBrains Mono";margin-bottom:14px;overflow:hidden;text-align:center;background:rgba(6,10,20,.65)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.chips span{font:12px "JetBrains Mono";padding:5px 11px;border-radius:999px;border:1px solid var(--line);color:var(--mu)}
+.chips span{font:12px "JetBrains Mono";padding:5px 11px;border-radius:999px;border:1px solid var(--line);color:#b0bbd6;background:rgba(255,255,255,.02)}
 .card h4{font:700 17px "Space Grotesk";line-height:1.35;margin-bottom:4px}.card small{color:var(--mu);font:12px "JetBrains Mono"}
 .card .ok{color:var(--ac);font:12px "JetBrains Mono";margin-top:auto;padding-top:12px;display:block;text-decoration:none}
 .card .ok:hover{text-decoration:underline}
@@ -57,11 +63,13 @@ td{padding:10px 8px;border-top:1px solid var(--line);vertical-align:top}td:first
 .cert .shot img,.cert .shot canvas{max-width:100%;max-height:100%;width:auto;height:auto;display:block;border-radius:4px;object-fit:contain}
 .pdf-fallback{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--mu);font:12px "JetBrains Mono",monospace;padding:12px}
 .pdf-badge{display:inline-block;padding:6px 14px;border-radius:8px;border:1px solid var(--ac);color:var(--ac);font:700 13px "JetBrains Mono",monospace;letter-spacing:.1em;background:#0e1a36}
-footer{text-align:center;color:var(--mu);padding:70px 6vw 40px;font:13px "JetBrains Mono"}
-@media(max-width:760px){.about{grid-template-columns:1fr}.photo{max-width:240px}}
+footer{text-align:center;color:var(--mu);padding:70px 6vw 40px;font:13px "JetBrains Mono";text-shadow:0 2px 10px rgba(0,0,0,.7)}
+@media(max-width:760px){.about{grid-template-columns:1fr}.photo{max-width:240px}.about>div:last-child{padding:20px}}
 </style>
 </head>
 <body>
+<canvas id="gear-bg" aria-hidden="true"></canvas>
+<div class="bg-vignette" aria-hidden="true"></div>
 <nav><b>AH<i>.</i></b><div><a href="#about">About</a><a href="#journey">Journey</a><a href="#fyp">FYP</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#certs">Certificates</a><a href="#contact">Contact</a></div></nav>
 <section class="hero">
 <div class="tag">Mechanical Engineering — UET Peshawar</div>
@@ -83,7 +91,7 @@ footer{text-align:center;color:var(--mu);padding:70px 6vw 40px;font:13px "JetBra
 </div></section>
 <section id="fyp"><h2><span>03</span>Final Year Project</h2>
 <div class="card fyp">
-<video controls playsinline style="width:100%; border-radius:12px; display:block; background:#000;">
+<video controls playsinline style="width:100%; border-radius:12px; display:block; background:#000; margin-bottom:14px;">
   <source src="fyp-simulation.mp4.mp4" type="video/mp4">
 </video>
 <small class="tag">Hero project</small>
@@ -109,6 +117,572 @@ footer{text-align:center;color:var(--mu);padding:70px 6vw 40px;font:13px "JetBra
 <section id="contact"><h2><span>07</span>Contact</h2>
 <div class="btns"><a class="btn p" href="mailto:23pwmec5327@uetpeshawar.edu.pk">Email me</a><a class="btn" href="https://www.linkedin.com/in/abid-hussain-engr/">LinkedIn</a><a class="btn" href="https://github.com/abidhussain44">GitHub</a></div></section>
 <footer>© 2026 Abid Hussain — UET Peshawar</footer>
+
+<script>
+/* ===== Interactive Machined-Steel Interlocking Gears Background ===== */
+(function(){
+  const canvas = document.getElementById("gear-bg");
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+  const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  let W = window.innerWidth, H = window.innerHeight;
+  let dpr = Math.min(window.devicePixelRatio || 1, 2);
+  let lastBuiltW = 0, lastBuiltH = 0;
+  let clusters = [];
+  let running = true;
+  let lastTime = performance.now();
+  let lastScrollY = window.scrollY;
+  let scrollVel = 0;
+
+  const pointer = {
+    x: W * 0.5, y: H * 0.45,
+    tx: W * 0.5, ty: H * 0.45,
+    lastX: null, lastY: null,
+    active: false, alpha: 0
+  };
+
+  const PALETTES = [
+    { outer1:"#262c36", outer2:"#141820", web1:"#171b22", web2:"#0c0f15", rim:"#3b4452", edge:"rgba(170,185,208,.18)", hub:"#202630", bolt:"#353e4c", groove:"rgba(255,255,255,.03)" },
+    { outer1:"#464f5e", outer2:"#222833", web1:"#2a313d", web2:"#141820", rim:"#626f82", edge:"rgba(210,224,245,.28)", hub:"#394250", bolt:"#5c687a", groove:"rgba(255,255,255,.05)" },
+    { outer1:"#7b8494", outer2:"#38404d", web1:"#48505f", web2:"#212630", rim:"#9ea8b8", edge:"rgba(240,246,255,.46)", hub:"#646d7d", bolt:"#9aa4b5", groove:"rgba(255,255,255,.08)" }
+  ];
+
+  function traceGearPath(gctx, cx, cy, teeth, outerR, rootR) {
+    const step = (Math.PI * 2) / teeth;
+    gctx.beginPath();
+    for (let i = 0; i < teeth; i++) {
+      const a = i * step;
+      const r0 = a - step * 0.34;
+      const t0 = a - step * 0.165;
+      const t1 = a + step * 0.165;
+      const r1 = a + step * 0.34;
+      const rx = cx + Math.cos(r0) * rootR;
+      const ry = cy + Math.sin(r0) * rootR;
+      if (i === 0) gctx.moveTo(rx, ry);
+      else gctx.lineTo(rx, ry);
+      gctx.lineTo(cx + Math.cos(t0) * outerR, cy + Math.sin(t0) * outerR);
+      gctx.arc(cx, cy, outerR, t0, t1);
+      gctx.lineTo(cx + Math.cos(r1) * rootR, cy + Math.sin(r1) * rootR);
+      gctx.arc(cx, cy, rootR, r1, a + step - step * 0.34);
+    }
+    gctx.closePath();
+  }
+
+  function drawHexNut(gctx, x, y, r, color, stroke) {
+    gctx.beginPath();
+    for (let i = 0; i < 6; i++) {
+      const a = (i * Math.PI) / 3;
+      const px = x + Math.cos(a) * r;
+      const py = y + Math.sin(a) * r;
+      if (i === 0) gctx.moveTo(px, py); else gctx.lineTo(px, py);
+    }
+    gctx.closePath();
+    gctx.fillStyle = color;
+    gctx.fill();
+    gctx.strokeStyle = stroke;
+    gctx.lineWidth = Math.max(0.7, r * 0.14);
+    gctx.stroke();
+    gctx.beginPath();
+    gctx.arc(x, y, r * 0.42, 0, Math.PI * 2);
+    gctx.fillStyle = "rgba(8,11,17,.68)";
+    gctx.fill();
+  }
+
+  function createGearSprite(teeth, mod, style, layer) {
+    const pal = PALETTES[layer];
+    const pitchR = (mod * teeth) / 2;
+    const outerR = pitchR + mod * 0.85;
+    const rootR = Math.max(mod * 2.2, pitchR - mod * 1.15);
+    const pad = Math.ceil(mod * 0.7) + 4;
+    const size = Math.ceil((outerR + pad) * 2);
+    const cx = size / 2, cy = size / 2;
+
+    const spr = document.createElement("canvas");
+    spr.width = Math.ceil(size * dpr);
+    spr.height = Math.ceil(size * dpr);
+    const g = spr.getContext("2d");
+    g.scale(dpr, dpr);
+
+    // 1. Tooth body & base steel radial gradient
+    traceGearPath(g, cx, cy, teeth, outerR, rootR);
+    const bodyGrad = g.createRadialGradient(cx, cy, rootR * 0.2, cx, cy, outerR);
+    bodyGrad.addColorStop(0, pal.web2);
+    bodyGrad.addColorStop(0.55, pal.outer2);
+    bodyGrad.addColorStop(0.84, pal.outer1);
+    bodyGrad.addColorStop(0.95, pal.rim);
+    bodyGrad.addColorStop(1, pal.outer2);
+    g.fillStyle = bodyGrad;
+    g.fill();
+
+    // Subtle specular sheen bands clipped to tooth profile
+    g.save();
+    traceGearPath(g, cx, cy, teeth, outerR, rootR);
+    g.clip();
+    const sheen = g.createLinearGradient(cx - outerR, cy - outerR, cx + outerR, cy + outerR);
+    sheen.addColorStop(0, "rgba(255,255,255,.22)");
+    sheen.addColorStop(0.28, "rgba(255,255,255,.04)");
+    sheen.addColorStop(0.5, "rgba(0,0,0,.18)");
+    sheen.addColorStop(0.75, "rgba(255,255,255,.10)");
+    sheen.addColorStop(1, "rgba(0,0,0,.38)");
+    g.fillStyle = sheen;
+    g.fillRect(0, 0, size, size);
+
+    // Tooth root shadow groove
+    g.beginPath();
+    g.arc(cx, cy, rootR, 0, Math.PI * 2);
+    g.strokeStyle = "rgba(0,0,0,.45)";
+    g.lineWidth = Math.max(1.2, mod * 0.26);
+    g.stroke();
+
+    // Concentric lathe-turned machined grooves
+    const grooveCount = Math.min(18, Math.max(4, Math.floor(rootR / 6)));
+    for (let i = 1; i < grooveCount; i++) {
+      g.beginPath();
+      g.arc(cx, cy, rootR * (i / grooveCount), 0, Math.PI * 2);
+      g.strokeStyle = i % 2 === 0 ? pal.groove : "rgba(0,0,0,.14)";
+      g.lineWidth = 0.8;
+      g.stroke();
+    }
+    g.restore();
+
+    // Outer tooth edge crisp bevel stroke
+    traceGearPath(g, cx, cy, teeth, outerR, rootR);
+    g.strokeStyle = pal.edge;
+    g.lineWidth = Math.max(0.8, mod * 0.085);
+    g.stroke();
+
+    // 2. Machined recessed web ring
+    const rimInner = rootR * 0.82;
+    const hubR = Math.max(mod * 1.45, rootR * 0.28);
+    if (rimInner > hubR + 8) {
+      g.beginPath();
+      g.arc(cx, cy, rimInner, 0, Math.PI * 2);
+      const webGrad = g.createRadialGradient(cx, cy, hubR * 0.6, cx, cy, rimInner);
+      webGrad.addColorStop(0, pal.outer1);
+      webGrad.addColorStop(0.25, pal.web1);
+      webGrad.addColorStop(0.86, pal.web2);
+      webGrad.addColorStop(1, "rgba(0,0,0,.55)");
+      g.fillStyle = webGrad;
+      g.fill();
+
+      g.beginPath();
+      g.arc(cx, cy, rimInner, 0, Math.PI * 2);
+      g.strokeStyle = pal.edge;
+      g.lineWidth = Math.max(1.2, mod * 0.14);
+      g.stroke();
+
+      g.beginPath();
+      g.arc(cx, cy, rootR * 0.90, 0, Math.PI * 2);
+      g.strokeStyle = "rgba(0,0,0,.42)";
+      g.lineWidth = Math.max(1, mod * 0.12);
+      g.stroke();
+    }
+
+    // 3. Punch real transparent spokes / circular holes (so back gears show through!)
+    const cutouts = [];
+    if (rimInner > hubR + 16) {
+      const rIn = hubR * 1.18;
+      const rOut = rimInner * 0.89;
+      if (style === "spoked5" || style === "spoked6") {
+        const count = style === "spoked5" ? 5 : 6;
+        const step = (Math.PI * 2) / count;
+        const padA = count === 5 ? 0.19 : 0.16;
+        for (let i = 0; i < count; i++) {
+          const a0 = i * step + padA;
+          const a1 = (i + 1) * step - padA;
+          cutouts.push({ type:"slot", a0, a1, rIn, rOut });
+        }
+      } else if (style === "holes4" || style === "holes6") {
+        const count = style === "holes4" ? 4 : 6;
+        const holeCenterR = (rIn + rOut) * 0.5;
+        const maxRadial = (rOut - rIn) * 0.45;
+        const maxTang = holeCenterR * Math.sin(Math.PI / count) * 0.70;
+        const hr = Math.max(5, Math.min(maxRadial, maxTang));
+        for (let i = 0; i < count; i++) {
+          const a = (i * Math.PI * 2) / count;
+          cutouts.push({ type:"circle", x: cx + Math.cos(a) * holeCenterR, y: cy + Math.sin(a) * holeCenterR, r: hr });
+        }
+      }
+    }
+
+    if (cutouts.length) {
+      g.save();
+      g.globalCompositeOperation = "destination-out";
+      cutouts.forEach(c => {
+        g.beginPath();
+        if (c.type === "circle") {
+          g.arc(c.x, c.y, c.r, 0, Math.PI * 2);
+        } else {
+          const midA = (c.a0 + c.a1) / 2;
+          const cornerR = Math.min((c.rOut - c.rIn) * 0.28, (c.a1 - c.a0) * c.rIn * 0.35);
+          g.arc(cx, cy, c.rOut, c.a0, c.a1, false);
+          g.arc(cx, cy, c.rIn, c.a1, c.a0, true);
+          g.closePath();
+          void midA; void cornerR;
+        }
+        g.fillStyle = "#000";
+        g.fill();
+      });
+      g.restore();
+
+      // Machined bevel borders around every punched cutout
+      cutouts.forEach(c => {
+        g.beginPath();
+        if (c.type === "circle") {
+          g.arc(c.x, c.y, c.r, 0, Math.PI * 2);
+          g.strokeStyle = pal.edge;
+          g.lineWidth = Math.max(1.3, mod * 0.16);
+          g.stroke();
+          g.beginPath();
+          g.arc(c.x, c.y, c.r + Math.max(1.5, mod * 0.18), 0, Math.PI * 2);
+          g.strokeStyle = "rgba(0,0,0,.48)";
+          g.lineWidth = Math.max(1, mod * 0.12);
+          g.stroke();
+        } else {
+          g.arc(cx, cy, c.rOut, c.a0, c.a1, false);
+          g.arc(cx, cy, c.rIn, c.a1, c.a0, true);
+          g.closePath();
+          g.strokeStyle = pal.edge;
+          g.lineWidth = Math.max(1.4, mod * 0.15);
+          g.stroke();
+          g.beginPath();
+          g.arc(cx, cy, c.rOut + Math.max(1.5, mod * 0.16), c.a0, c.a1, false);
+          g.arc(cx, cy, Math.max(2, c.rIn - Math.max(1.5, mod * 0.16)), c.a1, c.a0, true);
+          g.closePath();
+          g.strokeStyle = "rgba(0,0,0,.5)";
+          g.lineWidth = Math.max(1, mod * 0.1);
+          g.stroke();
+        }
+      });
+    }
+
+    // 4. Center bearing hub & bolts
+    const hubGrad = g.createRadialGradient(cx - hubR * 0.25, cy - hubR * 0.25, hubR * 0.08, cx, cy, hubR);
+    hubGrad.addColorStop(0, pal.rim);
+    hubGrad.addColorStop(0.55, pal.hub);
+    hubGrad.addColorStop(1, pal.outer2);
+    g.beginPath();
+    g.arc(cx, cy, hubR, 0, Math.PI * 2);
+    g.fillStyle = hubGrad;
+    g.fill();
+    g.strokeStyle = pal.edge;
+    g.lineWidth = Math.max(1.1, mod * 0.13);
+    g.stroke();
+
+    // Bearing groove ring on hub
+    g.beginPath();
+    g.arc(cx, cy, hubR * 0.78, 0, Math.PI * 2);
+    g.strokeStyle = "rgba(0,0,0,.48)";
+    g.lineWidth = Math.max(1, mod * 0.14);
+    g.stroke();
+
+    // Ring of tiny hex bolts on larger hubs
+    if (hubR >= 22) {
+      const bolts = teeth >= 28 ? 6 : 4;
+      const bR = hubR * 0.56;
+      for (let i = 0; i < bolts; i++) {
+        const a = (i * Math.PI * 2) / bolts;
+        drawHexNut(g, cx + Math.cos(a) * bR, cy + Math.sin(a) * bR, Math.max(2.6, hubR * 0.115), pal.bolt, "rgba(0,0,0,.55)");
+      }
+    }
+
+    // Inner shaft recess & center hex locknut
+    g.beginPath();
+    g.arc(cx, cy, hubR * 0.34, 0, Math.PI * 2);
+    g.fillStyle = "#0b0f17";
+    g.fill();
+    g.strokeStyle = pal.edge;
+    g.lineWidth = Math.max(0.9, mod * 0.1);
+    g.stroke();
+
+    if (hubR >= 14) {
+      drawHexNut(g, cx, cy, hubR * 0.24, pal.rim, "rgba(0,0,0,.65)");
+    }
+
+    return { spr, size, pitchR, outerR };
+  }
+
+  function createCluster(layer, baseSpeed, rootDef) {
+    const mod = rootDef.mod;
+    const sp = createGearSprite(rootDef.teeth, mod, rootDef.style, layer);
+    const root = {
+      x: rootDef.x, y: rootDef.y,
+      teeth: rootDef.teeth, mod,
+      style: rootDef.style, layer,
+      pitchR: sp.pitchR, outerR: sp.outerR,
+      spr: sp.spr, size: sp.size,
+      baseAngle: rootDef.angle || 0,
+      relRatio: 1
+    };
+    const gears = [root];
+    const cluster = { layer, baseSpeed, phase: Math.random() * 6, boostVel: 0, gears };
+
+    function attach(parent, teeth, style, contactAngle) {
+      const csp = createGearSprite(teeth, mod, style, layer);
+      const dist = parent.pitchR + csp.pitchR + 0.65;
+      const localA = contactAngle - parent.baseAngle;
+      const phaseA = (localA * parent.teeth) / (Math.PI * 2);
+      const targetChildPhase = 0.5 - phaseA;
+      const childBaseAngle = (contactAngle + Math.PI) - (targetChildPhase * Math.PI * 2) / teeth;
+      const child = {
+        x: parent.x + Math.cos(contactAngle) * dist,
+        y: parent.y + Math.sin(contactAngle) * dist,
+        teeth, mod, style, layer,
+        pitchR: csp.pitchR, outerR: csp.outerR,
+        spr: csp.spr, size: csp.size,
+        baseAngle: childBaseAngle,
+        relRatio: -parent.relRatio * (parent.teeth / teeth)
+      };
+      gears.push(child);
+      return child;
+    }
+    return { cluster, root, attach };
+  }
+
+  function buildScene() {
+    W = window.innerWidth;
+    H = window.innerHeight;
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.ceil(W * dpr);
+    canvas.height = Math.ceil(H * dpr);
+    lastBuiltW = W; lastBuiltH = H;
+    clusters = [];
+
+    const s = Math.min(W, H);
+    const mBase = Math.max(6.2, Math.min(12.2, s / 66));
+
+    // LAYER 0: Deep large shadow interlocking gears (fill frame edge-to-edge)
+    const d1 = createCluster(0, 0.022, { x: W * 0.22, y: H * 0.60, teeth: 34, mod: mBase * 1.48, style: "holes6" });
+    d1.attach(d1.root, 24, "spoked5", -0.68);
+    d1.attach(d1.root, 18, "solid", 2.35);
+    clusters.push(d1.cluster);
+
+    const d2 = createCluster(0, -0.020, { x: W * 0.80, y: H * 0.26, teeth: 32, mod: mBase * 1.42, style: "holes4" });
+    d2.attach(d2.root, 22, "spoked6", 2.02);
+    d2.attach(d2.root, 16, "solid", 0.55);
+    clusters.push(d2.cluster);
+
+    const d3 = createCluster(0, 0.025, { x: W * 0.58, y: H * 0.90, teeth: 30, mod: mBase * 1.38, style: "spoked5" });
+    d3.attach(d3.root, 20, "holes4", -2.25);
+    clusters.push(d3.cluster);
+
+    // LAYER 1: Mid structural gunmetal gear trains
+    const m1 = createCluster(1, -0.042, { x: W * 0.12, y: H * 0.24, teeth: 26, mod: mBase * 1.08, style: "holes4" });
+    const m1b = m1.attach(m1.root, 18, "spoked5", 0.72);
+    m1.attach(m1b, 14, "solid", -0.52);
+    m1.attach(m1.root, 14, "solid", -0.65);
+    clusters.push(m1.cluster);
+
+    const m2 = createCluster(1, 0.038, { x: W * 0.88, y: H * 0.86, teeth: 26, mod: mBase * 1.05, style: "spoked6" });
+    const m2b = m2.attach(m2.root, 18, "holes4", -2.28);
+    m2.attach(m2b, 12, "solid", 1.85);
+    clusters.push(m2.cluster);
+
+    const m3 = createCluster(1, 0.034, { x: W * 0.34, y: H * 0.94, teeth: 24, mod: mBase * 1.02, style: "holes4" });
+    m3.attach(m3.root, 14, "solid", -0.95);
+    clusters.push(m3.cluster);
+
+    // LAYER 2: Foreground hero brushed-steel interlocking cluster (focal centerpiece)
+    const hMod = mBase * (W < 700 ? 0.98 : 1.15);
+    const hX = W < 700 ? W * 0.56 : W * 0.71;
+    const hY = W < 700 ? H * 0.58 : H * 0.50;
+    const h1 = createCluster(2, 0.055, { x: hX, y: hY, teeth: 32, mod: hMod, style: "spoked5" });
+    const h1b = h1.attach(h1.root, 26, "holes4", -0.84);
+    const h1c = h1.attach(h1.root, 22, "spoked6", 2.48);
+    h1.attach(h1.root, 14, "solid", -2.28);
+    h1.attach(h1c, 18, "holes4", 1.70);
+    h1.attach(h1b, 12, "solid", 0.98);
+    clusters.push(h1.cluster);
+
+    // Secondary foreground accent cluster (left side for balanced desktop composition)
+    if (W >= 820) {
+      const h2 = createCluster(2, -0.048, { x: W * 0.06, y: H * 0.76, teeth: 24, mod: mBase * 1.06, style: "holes4" });
+      h2.attach(h2.root, 16, "spoked5", -0.62);
+      h2.attach(h2.root, 12, "solid", 0.72);
+      clusters.push(h2.cluster);
+    }
+  }
+
+  function applyCursorImpulse(nx, ny) {
+    if (pointer.lastX === null) {
+      pointer.lastX = nx; pointer.lastY = ny; return;
+    }
+    let dx = nx - pointer.lastX;
+    let dy = ny - pointer.lastY;
+    pointer.lastX = nx; pointer.lastY = ny;
+    const moveMag = Math.hypot(dx, dy);
+    if (moveMag < 0.2) return;
+    // Clamp sudden pointer jumps
+    if (moveMag > 65) {
+      dx *= 65 / moveMag;
+      dy *= 65 / moveMag;
+    }
+
+    const pxNorm = (nx / Math.max(1, W)) - 0.5;
+    const pyNorm = (ny / Math.max(1, H)) - 0.5;
+
+    for (let ci = 0; ci < clusters.length; ci++) {
+      const c = clusters[ci];
+      const para = [8, 16, 24][c.layer];
+      const ox = -pxNorm * para;
+      const oy = -pyNorm * para;
+      for (let gi = 0; gi < c.gears.length; gi++) {
+        const g = c.gears[gi];
+        const gx = g.x + ox, gy = g.y + oy;
+        const rx = nx - gx, ry = ny - gy;
+        const dist = Math.hypot(rx, ry);
+        const reach = g.outerR + 135;
+        if (dist < reach) {
+          const falloff = Math.pow(1 - dist / reach, 1.45);
+          // Cross product spins the gear tangentially in sweep direction
+          const cross = (rx * dy - ry * dx) / Math.max(dist, 32);
+          const dirBoost = (Math.abs(cross) < 0.25 ? (c.baseSpeed >= 0 ? 1 : -1) * Math.min(moveMag, 12) * 0.08 : 0);
+          const layerWeight = c.layer === 2 ? 1.0 : c.layer === 1 ? 0.72 : 0.45;
+          const torque = (cross * 0.068 + dirBoost * 0.14) * falloff * layerWeight / Math.max(0.5, Math.abs(g.relRatio));
+          c.boostVel = Math.max(-2.6, Math.min(2.6, c.boostVel + torque));
+        }
+      }
+    }
+  }
+
+  function render(now) {
+    if (!running) return;
+    const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
+    lastTime = now;
+
+    // Smooth pointer glide & parallax
+    pointer.x += (pointer.tx - pointer.x) * Math.min(1, dt * 8);
+    pointer.y += (pointer.ty - pointer.y) * Math.min(1, dt * 8);
+    pointer.alpha += ((pointer.active ? 1 : 0) - pointer.alpha) * Math.min(1, dt * 4);
+
+    // Smooth scroll coupling
+    const scrollKick = scrollVel;
+    scrollVel *= Math.pow(0.86, dt * 60);
+
+    const pxNorm = (pointer.x / Math.max(1, W)) - 0.5;
+    const pyNorm = (pointer.y / Math.max(1, H)) - 0.5;
+
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    // Rich dark brushed-metal backdrop
+    const bgGrad = ctx.createRadialGradient(W * 0.62, H * 0.42, 40, W * 0.5, H * 0.5, Math.max(W, H) * 0.85);
+    bgGrad.addColorStop(0, "#10151f");
+    bgGrad.addColorStop(0.55, "#080b12");
+    bgGrad.addColorStop(1, "#03050a");
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(0, 0, W, H);
+
+    // Draw gears back-to-front (layer 0 -> 1 -> 2)
+    for (let layer = 0; layer <= 2; layer++) {
+      const para = [8, 16, 24][layer];
+      const ox = -pxNorm * para;
+      const oy = -pyNorm * para;
+      const shadowAlpha = layer === 0 ? 0.35 : layer === 1 ? 0.48 : 0.60;
+
+      for (let ci = 0; ci < clusters.length; ci++) {
+        const c = clusters[ci];
+        if (c.layer !== layer) continue;
+
+        const idle = reducedMotion ? 0 : c.baseSpeed;
+        c.phase += (idle + c.boostVel + scrollKick * (layer + 1) * 0.35) * dt;
+        c.boostVel *= Math.pow(0.935, dt * 60);
+        if (Math.abs(c.boostVel) < 0.0005) c.boostVel = 0;
+
+        for (let gi = 0; gi < c.gears.length; gi++) {
+          const g = c.gears[gi];
+          const gx = g.x + ox;
+          const gy = g.y + oy;
+          if (gx + g.outerR < -40 || gx - g.outerR > W + 40 || gy + g.outerR < -40 || gy - g.outerR > H + 40) continue;
+
+          // Fixed-direction soft drop shadow behind gear
+          const shGrad = ctx.createRadialGradient(gx + 6, gy + 10, g.outerR * 0.3, gx + 6, gy + 10, g.outerR * 1.12);
+          shGrad.addColorStop(0, `rgba(0,0,0,${shadowAlpha})`);
+          shGrad.addColorStop(0.8, `rgba(0,0,0,${shadowAlpha * 0.4})`);
+          shGrad.addColorStop(1, "rgba(0,0,0,0)");
+          ctx.fillStyle = shGrad;
+          ctx.beginPath();
+          ctx.arc(gx + 6, gy + 10, g.outerR * 1.12, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Draw pre-rendered machined gear sprite rotated in exact sync
+          const ang = g.baseAngle + c.phase * g.relRatio;
+          ctx.save();
+          ctx.translate(gx, gy);
+          ctx.rotate(ang);
+          ctx.globalAlpha = layer === 0 ? 0.56 : layer === 1 ? 0.78 : 0.96;
+          ctx.drawImage(g.spr, -g.size / 2, -g.size / 2, g.size, g.size);
+          ctx.restore();
+        }
+      }
+
+      // Subtle atmospheric separation haze between depth layers
+      if (layer < 2) {
+        ctx.fillStyle = layer === 0 ? "rgba(5,8,14,.32)" : "rgba(5,8,14,.20)";
+        ctx.fillRect(0, 0, W, H);
+      }
+    }
+
+    // Dynamic metallic cursor spotlight (illuminates gears right around cursor)
+    if (pointer.alpha > 0.01) {
+      const spotR = Math.max(220, Math.min(W, H) * 0.42);
+      const spot = ctx.createRadialGradient(pointer.x, pointer.y, 0, pointer.x, pointer.y, spotR);
+      spot.addColorStop(0, `rgba(185,220,255,${0.17 * pointer.alpha})`);
+      spot.addColorStop(0.35, `rgba(25,195,255,${0.08 * pointer.alpha})`);
+      spot.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.save();
+      ctx.globalCompositeOperation = "screen";
+      ctx.fillStyle = spot;
+      ctx.fillRect(0, 0, W, H);
+      ctx.restore();
+    }
+
+    requestAnimationFrame(render);
+  }
+
+  window.addEventListener("mousemove", e => {
+    pointer.tx = e.clientX; pointer.ty = e.clientY; pointer.active = true;
+    applyCursorImpulse(e.clientX, e.clientY);
+  }, { passive: true });
+
+  document.addEventListener("mouseleave", () => {
+    pointer.active = false; pointer.lastX = null; pointer.lastY = null;
+  });
+
+  window.addEventListener("touchmove", e => {
+    if (!e.touches || !e.touches[0]) return;
+    const t = e.touches[0];
+    pointer.tx = t.clientX; pointer.ty = t.clientY; pointer.active = true;
+    applyCursorImpulse(t.clientX, t.clientY);
+  }, { passive: true });
+
+  window.addEventListener("scroll", () => {
+    const sy = window.scrollY;
+    const dy = sy - lastScrollY;
+    lastScrollY = sy;
+    scrollVel = Math.max(-1.6, Math.min(1.6, scrollVel + dy * 0.0045));
+  }, { passive: true });
+
+  let resizeTimer = null;
+  window.addEventListener("resize", () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      if (Math.abs(window.innerWidth - lastBuiltW) > 20 || Math.abs(window.innerHeight - lastBuiltH) > 120) {
+        buildScene();
+      }
+    }, 180);
+  });
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) { running = false; }
+    else { running = true; lastTime = performance.now(); requestAnimationFrame(render); }
+  });
+
+  buildScene();
+  requestAnimationFrame(render);
+})();
+</script>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script>
 const CERT_FOLDER = "my certificate";
@@ -243,62 +817,4 @@ function observePdfs() {
     return;
   }
   if (!("IntersectionObserver" in window)) {
-    nodes.forEach(c => renderPdf(c));
-    return;
-  }
-  const io = new IntersectionObserver(entries => {
-    entries.forEach(en => {
-      if (en.isIntersecting) {
-        io.unobserve(en.target);
-        renderPdf(en.target);
-      }
-    });
-  }, { rootMargin: "300px" });
-  nodes.forEach(c => io.observe(c));
-}
-
-const shot = (img, t) => `<div class="shot">${img ? `<img src="${img}" alt="${esc(t)}" onerror="this.replaceWith('Add image:\\n${img}')">` : "Add image"}</div>`;
-
-const certShot = c => {
-  if (c.isPdf) {
-    return `<a class="shot-link" href="${esc(c.url)}" target="_blank" rel="noopener"><div class="shot"><div class="pdf-fallback"><span class="pdf-badge">PDF</span><span class="pdf-label">Loading preview…</span></div><canvas class="pdf-canvas" data-pdf="${esc(c.url)}" style="display:none"></canvas></div></a>`;
-  }
-  const base = c.fileName.replace(/\.(pdf|jpe?g|png)$/i, "");
-  return `<a class="shot-link" href="${esc(c.url)}" target="_blank" rel="noopener"><div class="shot"><img src="${esc(c.url)}" data-base="${esc(base)}" data-idx="0" alt="${esc(c.title)}" loading="lazy" onerror="imgFallback(this)"></div></a>`;
-};
-
-function renderCerts(fileNames) {
-  const valid = dedupeFiles(fileNames.filter(n => /\.(pdf|jpe?g|png)$/i.test(n)));
-  const items = valid.map(formatCert).sort((a, b) => a.rank - b.rank || a.title.localeCompare(b.title));
-  const countEl = document.getElementById("cert-count");
-  if (countEl) countEl.textContent = String(items.length);
-  document.getElementById("certs-grid").innerHTML = items.map(c =>
-    `<div class="card cert">${certShot(c)}<h4>${esc(c.title)}</h4><small>${esc(c.provider)}</small><a class="ok" href="${esc(c.url)}" target="_blank" rel="noopener">VIEW CERTIFICATE ↗</a></div>`
-  ).join("");
-  observePdfs();
-}
-
-async function loadCerts() {
-  if (location.protocol === "http:" || location.protocol === "https:") {
-    try {
-      const res = await fetch(`https://api.github.com/repos/${GH_REPO}/contents/${encodeURIComponent(CERT_FOLDER)}`);
-      if (res.ok) {
-        const data = await res.json();
-        if (Array.isArray(data)) {
-          const names = data.filter(x => x.type === "file").map(x => x.name);
-          if (names.length) {
-            renderCerts(names);
-            return;
-          }
-        }
-      }
-    } catch (e) {}
-  }
-  renderCerts(fallbackCertFiles);
-}
-
-document.getElementById("projects-grid").innerHTML = projects.map(x => `<div class="card proj">${shot(x.img, x.t)}<h3>${esc(x.t)}</h3><p style="color:var(--mu)">${esc(x.d)}</p><div class="chips">${x.tags.map(g => `<span>${esc(g)}</span>`).join("")}</div></div>`).join("");
-loadCerts();
-</script>
-</body>
-</html>
+    nodes.forEach(
