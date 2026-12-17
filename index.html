@@ -48,15 +48,15 @@ td{padding:10px 8px;border-top:1px solid var(--line);vertical-align:top}td:first
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .chips span{font:12px "JetBrains Mono";padding:5px 11px;border-radius:999px;border:1px solid var(--line);color:var(--mu)}
 .card h4{font:700 17px "Space Grotesk"}.card small{color:var(--mu);font:12px "JetBrains Mono"}
-.card .ok{color:var(--ac);font:12px "JetBrains Mono";margin-top:8px;display:block}
+.card .ok{color:var(--ac);font:12px "JetBrains Mono";margin-top:8px;display:block;text-decoration:none}
 .cert{display:flex;flex-direction:column}.cert .shot{aspect-ratio:4/3}
+.cert .shot img{object-fit:contain;background:#090f24;padding:6px}
 footer{text-align:center;color:var(--mu);padding:70px 6vw 40px;font:13px "JetBrains Mono"}
 @media(max-width:760px){.about{grid-template-columns:1fr}.photo{max-width:240px}}
 </style>
 </head>
 <body>
 <nav><b>AH<i>.</i></b><div><a href="#about">About</a><a href="#journey">Journey</a><a href="#fyp">FYP</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#certs">Certificates</a><a href="#contact">Contact</a></div></nav>
-
 <section class="hero">
 <div class="tag">Mechanical Engineering — UET Peshawar</div>
 <h1>Abid <em>Hussain</em></h1>
@@ -65,25 +65,20 @@ footer{text-align:center;color:var(--mu);padding:70px 6vw 40px;font:13px "JetBra
 <a class="btn" href="https://github.com/abidhussain44">GitHub</a><a class="btn" href="https://www.linkedin.com/in/abid-hussain-engr/">LinkedIn</a></div>
 <div class="stats"><div class="stat"><b>2027</b><small>Expected graduation</small></div><div class="stat"><b>5</b><small>Fault classes detected</small></div><div class="stat"><b>15+</b><small>Certifications</small></div><div class="stat"><b>IMechE</b><small>Student affiliate</small></div></div>
 </section>
-
 <section id="about"><h2><span>01</span>About</h2>
 <div class="about"><div class="photo"><img src="images/profile.jpg" alt="Abid Hussain" onerror="this.replaceWith('Add your photo:\nimages/profile.jpg')"></div>
 <div><p>I want to see the reason behind every design, not just the machine.</p>
 <p>I am a final-year B.Sc. Mechanical Engineering student at UET Peshawar (batch 2023–2027), originally from Gilgit. My work sits where mechanical systems meet sensors and data: I design parts in CAD, instrument machines with low-cost electronics, and use machine learning to detect faults before they become failures.</p>
 <p>My focus areas are plant maintenance and power plants, HVAC &amp; MEP, and FEA &amp; simulation. I completed a Maintenance Engineering internship at Razi Am Mining Company and am a Student Affiliate Member of the Institution of Mechanical Engineers (IMechE). I speak Shina, Urdu and English, and I am learning German.</p></div></div></section>
-
 <section id="journey"><h2><span>02</span>Journey</h2>
 <div class="tl">
 <div><small>JUL – SEP 2026</small><h3>Maintenance Engineer Intern</h3><p>Razi Am Mining Company, Gilgit — 7 weeks on-site, plant maintenance and equipment exposure.</p></div>
-<div><small>SEP 2026</small><h3>Design &amp; Quality Certifications</h3><p>AI for Design and Optimization, SolidWorks, IC Engine assembly, Toyota Production System, Operations Management.</p></div>
-<div><small>JUN 2025</small><h3>IMechE Student Affiliate Member</h3><p>Joined the Institution of Mechanical Engineers on June 10, 2025.</p></div>
 <div><small>2023 – 2027</small><h3>B.Sc. Mechanical Engineering</h3><p>University of Engineering and Technology (UET) Peshawar. Final year / 7th semester.</p></div>
 </div></section>
-
 <section id="fyp"><h2><span>03</span>Final Year Project</h2>
- <div class="card fyp">
+<div class="card fyp">
 <video controls playsinline style="width:100%; border-radius:12px; display:block; background:#000;">
-<source src="fyp-simulation.mp4.mp4" type="video/mp4">
+  <source src="fyp-simulation.mp4.mp4" type="video/mp4">
 </video>
 <small class="tag">Hero project</small>
 <h3>AI-Based Fault Detection &amp; Condition Monitoring System for an Induction Motor</h3>
@@ -96,49 +91,71 @@ footer{text-align:center;color:var(--mu);padding:70px 6vw 40px;font:13px "JetBra
 <tr><td>Communication</td><td>MQTT (paho-mqtt) + Node-RED real-time dashboard</td></tr>
 <tr><td>Machine learning</td><td>Random Forest (pandas, scikit-learn, joblib) — train_model_v2.py, ml_mqtt.py</td></tr>
 </table>
-<div class="btns"><a class="btn" href="https://github.com/abidhussain44/ABID-HUSSAIN-">View on GitHub</a></div></div></section>
-
+<div class="btns"><a class="btn" href="https://github.com/abidhussain44/ABID-HUSSAIN">View on GitHub</a></div></div></section>
 <section id="projects"><h2><span>04</span>Projects</h2><div class="grid" id="projects-grid"></div></section>
-
 <section id="skills"><h2><span>05</span>Skills</h2><div class="grid">
 <div class="card"><h4>CAD / CAE</h4><div class="chips"><span>SolidWorks</span><span>Creo Parametric</span><span>AutoCAD</span><span>CATIA</span><span>ANSYS</span></div></div>
 <div class="card"><h4>Embedded &amp; IoT</h4><div class="chips"><span>ESP32 (MicroPython)</span><span>Arduino IDE</span><span>Wokwi</span><span>Tinkercad</span><span>Node-RED</span><span>MQTT</span></div></div>
 <div class="card"><h4>Programming &amp; ML</h4><div class="chips"><span>Python</span><span>pandas</span><span>scikit-learn</span><span>joblib</span><span>paho-mqtt</span></div></div>
 <div class="card"><h4>Content &amp; Recording</h4><div class="chips"><span>OBS</span><span>CapCut</span></div></div>
 </div></section>
-
 <section id="certs"><h2><span>06</span>Certificates</h2><div class="grid" id="certs-grid"></div></section>
-
 <section id="contact"><h2><span>07</span>Contact</h2>
 <div class="btns"><a class="btn p" href="mailto:23pwmec5327@uetpeshawar.edu.pk">Email me</a><a class="btn" href="https://www.linkedin.com/in/abid-hussain-engr/">LinkedIn</a><a class="btn" href="https://github.com/abidhussain44">GitHub</a></div></section>
 <footer>© 2026 Abid Hussain — UET Peshawar</footer>
-
 <script>
-/* ===== EDIT HERE: add your image path in "img" (e.g. "images/cert1.jpg") and a "link" if you have one ===== */
-const projects=[
- {t:"Obstacle-Avoiding Robot Car",d:"Arduino Uno robot that detects obstacles with an HC-SR04 ultrasonic sensor and steers around them using an L298N motor driver and a servo.",tags:["Arduino Uno","L298N","HC-SR04","Servo"],img:"images/robot-car.jpg"},
- {t:"Induction Motor Fault Detection (FYP)",d:"ESP32 + sensors + MQTT + Node-RED + Random Forest classifier for 5 motor conditions.",tags:["ESP32","Python","MQTT","Node-RED"],img:"images/fyp.jpg"}
+/* ===== FOLDER SETTINGS: certificates go inside "my certificate" folder ===== */
+const CERT_FOLDER = "my certificate";
+const CERT_EXTS = [".jpg", ".jpeg", ".png", ".JPG", ".JPEG", ".PNG"];
+
+const projects = [
+  {t:"Obstacle-Avoiding Robot Car",d:"Arduino Uno robot that detects obstacles with an HC-SR04 ultrasonic sensor and steers around them using an L298N motor driver and a servo.",tags:["Arduino Uno","L298N","HC-SR04","Servo"],img:"images/robot-car.jpg"},
+  {t:"Induction Motor Fault Detection (FYP)",d:"ESP32 + sensors + MQTT + Node-RED + Random Forest classifier for 5 motor conditions.",tags:["ESP32","Python","MQTT","Node-RED"],img:"images/fyp.jpg"}
 ];
-const certs=[
- {t:"AI for Design and Optimization",p:"Coursera (HEC DLSEI)",d:"Sep 2026",img:"images/cert1.jpg"},
- {t:"SOLIDWORKS Foundations: Sketching and Extrusion",p:"Coursera (HEC DLSEI)",d:"Sep 2026",img:"images/cert2.jpg"},
- {t:"Design and Assemble an IC Engine Using SolidWorks",p:"Coursera (HEC DLSEI)",d:"Sep 2026",img:"images/cert3.jpg"},
- {t:"Diploma in Toyota Production System",p:"Alison",d:"Sep 2026",img:"images/cert4.jpg"},
- {t:"BUS300: Operations Management",p:"Saylor University",d:"Sep 2026",img:"images/cert5.jpg"},
- {t:"Six Sigma Foundations",p:"Certification",d:"2026"},
- {t:"Six Sigma Yellow Belt",p:"NASBA",d:"2026"},
- {t:"Applying Design for Six Sigma",p:"PMI",d:"2026"},
- {t:"Introduction to Self-Driving Cars",p:"University of Toronto / Coursera",d:"2026"},
- {t:"Additive Manufacturing: Testing and Simulating 3D Prints",p:"Certification",d:"2026"},
- {t:"Quality Management Foundations",p:"Certification",d:"2026"},
- {t:"Learning Siemens NX",p:"Certification",d:"2026"},
- {t:"Revit for Mechanical and Plumbing Design",p:"Certification",d:"2026"},
- {t:"How Do Electric Vehicles Work",p:"Cursa",d:"2026"}
+
+const certs = [
+  {t:"AI for Design and Optimization",p:"Coursera (HEC DLSEI)",d:"Sep 2026",file:"AI for Design and Optimization"},
+  {t:"SOLIDWORKS Foundations: Sketching and Extrusion",p:"Coursera (HEC DLSEI)",d:"Sep 2026",file:"SOLIDWORKS Foundations Sketching and Extrusion"},
+  {t:"Design and Assemble an IC Engine Using SolidWorks",p:"Coursera (HEC DLSEI)",d:"Sep 2026",file:"Design and Assemble an IC Engine Using SolidWorks"},
+  {t:"Diploma in Toyota Production System",p:"Alison",d:"Sep 2026",file:"Diploma in Toyota Production System"},
+  {t:"BUS300: Operations Management",p:"Saylor University",d:"Sep 2026",file:"BUS300 Operations Management"},
+  {t:"Six Sigma Foundations",p:"Certification",d:"2026",file:"Six Sigma Foundations"},
+  {t:"Six Sigma Yellow Belt",p:"NASBA",d:"2026",file:"Six Sigma Yellow Belt"},
+  {t:"Applying Design for Six Sigma",p:"PMI",d:"2026",file:"Applying Design for Six Sigma"},
+  {t:"Introduction to Self-Driving Cars",p:"University of Toronto / Coursera",d:"2026",file:"Introduction to Self-Driving Cars"},
+  {t:"Additive Manufacturing: Testing and Simulating 3D Prints",p:"Certification",d:"2026",file:"Additive Manufacturing Testing and Simulating 3D Prints"},
+  {t:"Quality Management Foundations",p:"Certification",d:"2026",file:"Quality Management Foundations"},
+  {t:"Learning Siemens NX",p:"Certification",d:"2026",file:"Learning Siemens NX"},
+  {t:"Revit for Mechanical and Plumbing Design",p:"Certification",d:"2026",file:"Revit for Mechanical and Plumbing Design"},
+  {t:"How Do Electric Vehicles Work",p:"Cursa",d:"2026",file:"How Do Electric Vehicles Work"}
 ];
-const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const shot=(img,t)=>`<div class="shot">${img?`<img src="${img}" alt="${esc(t)}" onerror="this.replaceWith('Add image:\\n${img}')">`:"Add image"}</div>`;
-document.getElementById("projects-grid").innerHTML=projects.map(x=>`<div class="card proj">${shot(x.img,x.t)}<h3>${esc(x.t)}</h3><p style="color:var(--mu)">${esc(x.d)}</p><div class="chips">${x.tags.map(g=>`<span>${esc(g)}</span>`).join("")}</div></div>`).join("");
-document.getElementById("certs-grid").innerHTML=certs.map(x=>`<div class="card cert">${shot(x.img,x.t)}<h4>${esc(x.t)}</h4><small>${esc(x.p)} · ${esc(x.d)}</small>${x.link?`<a class="ok" href="${x.link}">VIEW CERTIFICATE</a>`:""}</div>`).join("");
+
+const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const certPath = (base, ext) => `${encodeURIComponent(CERT_FOLDER)}/${encodeURIComponent(base + ext)}`;
+
+function certErr(el) {
+  const base = el.dataset.base;
+  const next = Number(el.dataset.idx) + 1;
+  if (next < CERT_EXTS.length) {
+    el.dataset.idx = String(next);
+    el.src = certPath(base, CERT_EXTS[next]);
+  } else {
+    const link = el.closest(".card")?.querySelector('a.ok[data-auto="1"]');
+    if (link) link.remove();
+    el.replaceWith(`Add image:\n${CERT_FOLDER}/${base}.jpg`);
+  }
+}
+
+function certOk(el) {
+  const link = el.closest(".card")?.querySelector('a.ok[data-auto="1"]');
+  if (link) link.href = el.src;
+}
+
+const shot = (img, t) => `<div class="shot">${img ? `<img src="${img}" alt="${esc(t)}" onerror="this.replaceWith('Add image:\\n${img}')">` : "Add image"}</div>`;
+const certShot = x => `<div class="shot">${x.file ? `<img src="${certPath(x.file, CERT_EXTS[0])}" data-base="${esc(x.file)}" data-idx="0" alt="${esc(x.t)}" onload="certOk(this)" onerror="certErr(this)">` : "Add image"}</div>`;
+
+document.getElementById("projects-grid").innerHTML = projects.map(x => `<div class="card proj">${shot(x.img, x.t)}<h3>${esc(x.t)}</h3><p style="color:var(--mu)">${esc(x.d)}</p><div class="chips">${x.tags.map(g => `<span>${esc(g)}</span>`).join("")}</div></div>`).join("");
+document.getElementById("certs-grid").innerHTML = certs.map(x => `<div class="card cert">${certShot(x)}<h4>${esc(x.t)}</h4><small>${esc(x.p)} · ${esc(x.d)}</small>${x.link ? `<a class="ok" href="${esc(x.link)}" target="_blank" rel="noopener">VIEW CERTIFICATE</a>` : x.file ? `<a class="ok" data-auto="1" href="${certPath(x.file, CERT_EXTS[0])}" target="_blank" rel="noopener">VIEW CERTIFICATE</a>` : ""}</div>`).join("");
 </script>
 </body>
 </html>
