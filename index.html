@@ -204,7 +204,6 @@ footer{text-align:center;color:var(--mu);padding:70px 6vw 40px;font:13px "JetBra
     const g = spr.getContext("2d");
     g.scale(dpr, dpr);
 
-    // 1. Tooth body & base steel radial gradient
     traceGearPath(g, cx, cy, teeth, outerR, rootR);
     const bodyGrad = g.createRadialGradient(cx, cy, rootR * 0.2, cx, cy, outerR);
     bodyGrad.addColorStop(0, pal.web2);
@@ -215,7 +214,6 @@ footer{text-align:center;color:var(--mu);padding:70px 6vw 40px;font:13px "JetBra
     g.fillStyle = bodyGrad;
     g.fill();
 
-    // Subtle specular sheen bands clipped to tooth profile
     g.save();
     traceGearPath(g, cx, cy, teeth, outerR, rootR);
     g.clip();
@@ -228,14 +226,12 @@ footer{text-align:center;color:var(--mu);padding:70px 6vw 40px;font:13px "JetBra
     g.fillStyle = sheen;
     g.fillRect(0, 0, size, size);
 
-    // Tooth root shadow groove
     g.beginPath();
     g.arc(cx, cy, rootR, 0, Math.PI * 2);
     g.strokeStyle = "rgba(0,0,0,.45)";
     g.lineWidth = Math.max(1.2, mod * 0.26);
     g.stroke();
 
-    // Concentric lathe-turned machined grooves
     const grooveCount = Math.min(18, Math.max(4, Math.floor(rootR / 6)));
     for (let i = 1; i < grooveCount; i++) {
       g.beginPath();
@@ -246,13 +242,11 @@ footer{text-align:center;color:var(--mu);padding:70px 6vw 40px;font:13px "JetBra
     }
     g.restore();
 
-    // Outer tooth edge crisp bevel stroke
     traceGearPath(g, cx, cy, teeth, outerR, rootR);
     g.strokeStyle = pal.edge;
     g.lineWidth = Math.max(0.8, mod * 0.085);
     g.stroke();
 
-    // 2. Machined recessed web ring
     const rimInner = rootR * 0.82;
     const hubR = Math.max(mod * 1.45, rootR * 0.28);
     if (rimInner > hubR + 8) {
@@ -279,7 +273,6 @@ footer{text-align:center;color:var(--mu);padding:70px 6vw 40px;font:13px "JetBra
       g.stroke();
     }
 
-    // 3. Punch real transparent spokes / circular holes (so back gears show through!)
     const cutouts = [];
     if (rimInner > hubR + 16) {
       const rIn = hubR * 1.18;
@@ -326,7 +319,6 @@ footer{text-align:center;color:var(--mu);padding:70px 6vw 40px;font:13px "JetBra
       });
       g.restore();
 
-      // Machined bevel borders around every punched cutout
       cutouts.forEach(c => {
         g.beginPath();
         if (c.type === "circle") {
@@ -357,7 +349,6 @@ footer{text-align:center;color:var(--mu);padding:70px 6vw 40px;font:13px "JetBra
       });
     }
 
-    // 4. Center bearing hub & bolts
     const hubGrad = g.createRadialGradient(cx - hubR * 0.25, cy - hubR * 0.25, hubR * 0.08, cx, cy, hubR);
     hubGrad.addColorStop(0, pal.rim);
     hubGrad.addColorStop(0.55, pal.hub);
@@ -370,14 +361,12 @@ footer{text-align:center;color:var(--mu);padding:70px 6vw 40px;font:13px "JetBra
     g.lineWidth = Math.max(1.1, mod * 0.13);
     g.stroke();
 
-    // Bearing groove ring on hub
     g.beginPath();
     g.arc(cx, cy, hubR * 0.78, 0, Math.PI * 2);
     g.strokeStyle = "rgba(0,0,0,.48)";
     g.lineWidth = Math.max(1, mod * 0.14);
     g.stroke();
 
-    // Ring of tiny hex bolts on larger hubs
     if (hubR >= 22) {
       const bolts = teeth >= 28 ? 6 : 4;
       const bR = hubR * 0.56;
@@ -387,7 +376,6 @@ footer{text-align:center;color:var(--mu);padding:70px 6vw 40px;font:13px "JetBra
       }
     }
 
-    // Inner shaft recess & center hex locknut
     g.beginPath();
     g.arc(cx, cy, hubR * 0.34, 0, Math.PI * 2);
     g.fillStyle = "#0b0f17";
@@ -452,7 +440,6 @@ footer{text-align:center;color:var(--mu);padding:70px 6vw 40px;font:13px "JetBra
     const s = Math.min(W, H);
     const mBase = Math.max(6.2, Math.min(12.2, s / 66));
 
-    // LAYER 0: Deep large shadow interlocking gears (fill frame edge-to-edge)
     const d1 = createCluster(0, 0.022, { x: W * 0.22, y: H * 0.60, teeth: 34, mod: mBase * 1.48, style: "holes6" });
     d1.attach(d1.root, 24, "spoked5", -0.68);
     d1.attach(d1.root, 18, "solid", 2.35);
@@ -467,7 +454,6 @@ footer{text-align:center;color:var(--mu);padding:70px 6vw 40px;font:13px "JetBra
     d3.attach(d3.root, 20, "holes4", -2.25);
     clusters.push(d3.cluster);
 
-    // LAYER 1: Mid structural gunmetal gear trains
     const m1 = createCluster(1, -0.042, { x: W * 0.12, y: H * 0.24, teeth: 26, mod: mBase * 1.08, style: "holes4" });
     const m1b = m1.attach(m1.root, 18, "spoked5", 0.72);
     m1.attach(m1b, 14, "solid", -0.52);
@@ -483,7 +469,6 @@ footer{text-align:center;color:var(--mu);padding:70px 6vw 40px;font:13px "JetBra
     m3.attach(m3.root, 14, "solid", -0.95);
     clusters.push(m3.cluster);
 
-    // LAYER 2: Foreground hero brushed-steel interlocking cluster (focal centerpiece)
     const hMod = mBase * (W < 700 ? 0.98 : 1.15);
     const hX = W < 700 ? W * 0.56 : W * 0.71;
     const hY = W < 700 ? H * 0.58 : H * 0.50;
@@ -495,7 +480,6 @@ footer{text-align:center;color:var(--mu);padding:70px 6vw 40px;font:13px "JetBra
     h1.attach(h1b, 12, "solid", 0.98);
     clusters.push(h1.cluster);
 
-    // Secondary foreground accent cluster (left side for balanced desktop composition)
     if (W >= 820) {
       const h2 = createCluster(2, -0.048, { x: W * 0.06, y: H * 0.76, teeth: 24, mod: mBase * 1.06, style: "holes4" });
       h2.attach(h2.root, 16, "spoked5", -0.62);
@@ -513,7 +497,6 @@ footer{text-align:center;color:var(--mu);padding:70px 6vw 40px;font:13px "JetBra
     pointer.lastX = nx; pointer.lastY = ny;
     const moveMag = Math.hypot(dx, dy);
     if (moveMag < 0.2) return;
-    // Clamp sudden pointer jumps
     if (moveMag > 65) {
       dx *= 65 / moveMag;
       dy *= 65 / moveMag;
@@ -535,7 +518,6 @@ footer{text-align:center;color:var(--mu);padding:70px 6vw 40px;font:13px "JetBra
         const reach = g.outerR + 135;
         if (dist < reach) {
           const falloff = Math.pow(1 - dist / reach, 1.45);
-          // Cross product spins the gear tangentially in sweep direction
           const cross = (rx * dy - ry * dx) / Math.max(dist, 32);
           const dirBoost = (Math.abs(cross) < 0.25 ? (c.baseSpeed >= 0 ? 1 : -1) * Math.min(moveMag, 12) * 0.08 : 0);
           const layerWeight = c.layer === 2 ? 1.0 : c.layer === 1 ? 0.72 : 0.45;
@@ -551,12 +533,10 @@ footer{text-align:center;color:var(--mu);padding:70px 6vw 40px;font:13px "JetBra
     const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
     lastTime = now;
 
-    // Smooth pointer glide & parallax
     pointer.x += (pointer.tx - pointer.x) * Math.min(1, dt * 8);
     pointer.y += (pointer.ty - pointer.y) * Math.min(1, dt * 8);
     pointer.alpha += ((pointer.active ? 1 : 0) - pointer.alpha) * Math.min(1, dt * 4);
 
-    // Smooth scroll coupling
     const scrollKick = scrollVel;
     scrollVel *= Math.pow(0.86, dt * 60);
 
@@ -565,7 +545,6 @@ footer{text-align:center;color:var(--mu);padding:70px 6vw 40px;font:13px "JetBra
 
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    // Rich dark brushed-metal backdrop
     const bgGrad = ctx.createRadialGradient(W * 0.62, H * 0.42, 40, W * 0.5, H * 0.5, Math.max(W, H) * 0.85);
     bgGrad.addColorStop(0, "#10151f");
     bgGrad.addColorStop(0.55, "#080b12");
@@ -573,7 +552,6 @@ footer{text-align:center;color:var(--mu);padding:70px 6vw 40px;font:13px "JetBra
     ctx.fillStyle = bgGrad;
     ctx.fillRect(0, 0, W, H);
 
-    // Draw gears back-to-front (layer 0 -> 1 -> 2)
     for (let layer = 0; layer <= 2; layer++) {
       const para = [8, 16, 24][layer];
       const ox = -pxNorm * para;
@@ -595,7 +573,6 @@ footer{text-align:center;color:var(--mu);padding:70px 6vw 40px;font:13px "JetBra
           const gy = g.y + oy;
           if (gx + g.outerR < -40 || gx - g.outerR > W + 40 || gy + g.outerR < -40 || gy - g.outerR > H + 40) continue;
 
-          // Fixed-direction soft drop shadow behind gear
           const shGrad = ctx.createRadialGradient(gx + 6, gy + 10, g.outerR * 0.3, gx + 6, gy + 10, g.outerR * 1.12);
           shGrad.addColorStop(0, `rgba(0,0,0,${shadowAlpha})`);
           shGrad.addColorStop(0.8, `rgba(0,0,0,${shadowAlpha * 0.4})`);
@@ -605,7 +582,6 @@ footer{text-align:center;color:var(--mu);padding:70px 6vw 40px;font:13px "JetBra
           ctx.arc(gx + 6, gy + 10, g.outerR * 1.12, 0, Math.PI * 2);
           ctx.fill();
 
-          // Draw pre-rendered machined gear sprite rotated in exact sync
           const ang = g.baseAngle + c.phase * g.relRatio;
           ctx.save();
           ctx.translate(gx, gy);
@@ -616,14 +592,12 @@ footer{text-align:center;color:var(--mu);padding:70px 6vw 40px;font:13px "JetBra
         }
       }
 
-      // Subtle atmospheric separation haze between depth layers
       if (layer < 2) {
         ctx.fillStyle = layer === 0 ? "rgba(5,8,14,.32)" : "rgba(5,8,14,.20)";
         ctx.fillRect(0, 0, W, H);
       }
     }
 
-    // Dynamic metallic cursor spotlight (illuminates gears right around cursor)
     if (pointer.alpha > 0.01) {
       const spotR = Math.max(220, Math.min(W, H) * 0.42);
       const spot = ctx.createRadialGradient(pointer.x, pointer.y, 0, pointer.x, pointer.y, spotR);
@@ -817,4 +791,78 @@ function observePdfs() {
     return;
   }
   if (!("IntersectionObserver" in window)) {
-    nodes.forEach(
+    nodes.forEach(c => renderPdf(c));
+    return;
+  }
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (en.isIntersecting) {
+        io.unobserve(en.target);
+        renderPdf(en.target);
+      }
+    });
+  }, { rootMargin: "300px" });
+  nodes.forEach(c => io.observe(c));
+}
+
+const shot = (img, t) => `<div class="shot">${img ? `<img src="${img}" alt="${esc(t)}" onerror="this.replaceWith('Add image:\\n${img}')">` : "Add image"}</div>`;
+
+const certShot = c => {
+  if (c.isPdf) {
+    return `<a class="shot-link" href="${esc(c.url)}" target="_blank" rel="noopener"><div class="shot"><div class="pdf-fallback"><span class="pdf-badge">PDF</span><span class="pdf-label">Loading preview…</span></div><canvas class="pdf-canvas" data-pdf="${esc(c.url)}" style="display:none"></canvas></div></a>`;
+  }
+  const base = c.fileName.replace(/\.(pdf|jpe?g|png)$/i, "");
+  return `<a class="shot-link" href="${esc(c.url)}" target="_blank" rel="noopener"><div class="shot"><img src="${esc(c.url)}" data-base="${esc(base)}" data-idx="0" alt="${esc(c.title)}" loading="lazy" onerror="imgFallback(this)"></div></a>`;
+};
+
+let renderedCertKey = "";
+
+function renderCerts(fileNames) {
+  const valid = dedupeFiles(fileNames.filter(n => /\.(pdf|jpe?g|png)$/i.test(n)));
+  if (!valid.length) return;
+  const items = valid.map(formatCert).sort((a, b) => a.rank - b.rank || a.title.localeCompare(b.title));
+  const key = items.map(x => x.fileName).join("|");
+  if (key === renderedCertKey) return;
+  renderedCertKey = key;
+
+  const countEl = document.getElementById("cert-count");
+  if (countEl) countEl.textContent = String(items.length);
+  document.getElementById("certs-grid").innerHTML = items.map(c =>
+    `<div class="card cert">${certShot(c)}<h4>${esc(c.title)}</h4><small>${esc(c.provider)}</small><a class="ok" href="${esc(c.url)}" target="_blank" rel="noopener">VIEW CERTIFICATE ↗</a></div>`
+  ).join("");
+  observePdfs();
+}
+
+async function loadCerts() {
+  renderCerts(fallbackCertFiles);
+
+  if (location.protocol === "http:" || location.protocol === "https:") {
+    const ctrl = window.AbortController ? new AbortController() : null;
+    const timer = ctrl ? setTimeout(() => ctrl.abort(), 5000) : null;
+    try {
+      const res = await fetch(
+        `https://api.github.com/repos/${GH_REPO}/contents/${encodeURIComponent(CERT_FOLDER)}`,
+        ctrl ? { signal: ctrl.signal } : undefined
+      );
+      if (res.ok) {
+        const data = await res.json();
+        if (Array.isArray(data)) {
+          const names = data
+            .filter(x => x.type === "file" && /\.(pdf|jpe?g|png)$/i.test(x.name))
+            .map(x => x.name);
+          if (names.length) renderCerts(names);
+        }
+      }
+    } catch (e) {
+      // Fallback certificates already rendered
+    } finally {
+      if (timer) clearTimeout(timer);
+    }
+  }
+}
+
+document.getElementById("projects-grid").innerHTML = projects.map(x => `<div class="card proj">${shot(x.img, x.t)}<h3>${esc(x.t)}</h3><p style="color:var(--mu)">${esc(x.d)}</p><div class="chips">${x.tags.map(g => `<span>${esc(g)}</span>`).join("")}</div></div>`).join("");
+loadCerts();
+</script>
+</body>
+</html>
